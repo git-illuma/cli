@@ -1,0 +1,9 @@
+{
+  "cSpell.words": [
+    "illuma",
+    "morph",
+    "biome"
+  ],
+  "typescript.tsdk": "node_modules/typescript/lib",
+  "markdown.validate.enabled": true
+}

@@ -1,0 +1,42 @@
+{
+  "name": "@illuma/cli",
+  "description": "Command-line tooling for Illuma dependency-injection projects — `illuma lint` predicts container failures before runtime",
+  "author": "bebrasmell",
+  "private": false,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/git-illuma/cli.git"
+  },
+  "version": "0.0.1",
+  "license": "MIT",
+  "publish": {
+    "include": [
+      "src/**/*",
+      "README.md",
+      "LICENSE"
+    ],
+    "exclude": [
+      "docs/**/*",
+      ".vscode/**/*",
+      ".github/**/*",
+      "artifacts/**/*",
+      "node_modules/**/*",
+      "dist/**/*",
+      ".editorconfig",
+      ".gitignore",
+      "tsconfig.json",
+      "tsconfig.spec.json",
+      "biome.json",
+      "CHANGELOG.md",
+      "CONTRIBUTING.md",
+      "AGENTS.md",
+      "vitest.config.ts",
+      "tsup.config.ts",
+      "**/*.test.ts",
+      "**/*.spec.ts"
+    ]
+  },
+  "exports": {
+    ".": "./src/index.ts"
+  }
+}
