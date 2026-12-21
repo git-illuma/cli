@@ -1,5 +1,5 @@
 import { InjectionError, NodeToken } from "@illuma/core";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "bun:test";
 import { analyze } from "./analyze";
 import { formatCycleMessage } from "./report/format";
 import { id, tsconfigOf } from "./test-helpers";

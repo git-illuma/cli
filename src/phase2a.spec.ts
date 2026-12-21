@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "bun:test";
 import { analyze } from "./analyze";
 import { id, tsconfigOf, withCode } from "./test-helpers";
 

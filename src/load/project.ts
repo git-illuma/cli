@@ -9,7 +9,6 @@ import { isAnalyzedFile } from "../extract/ast";
  * Async by design — loading may become genuinely async (Phase 4 hybrid mode),
  * and keeping the boundary async now avoids an API break.
  */
-// biome-ignore lint/suspicious/useAwait: async boundary kept stable for the Phase 4 hybrid mode.
 export async function loadProject(tsConfigFilePath: string): Promise<Project> {
   if (!existsSync(tsConfigFilePath)) {
     throw new Error(`tsconfig not found at "${tsConfigFilePath}".`);

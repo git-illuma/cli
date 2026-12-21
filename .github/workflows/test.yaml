@@ -5,6 +5,10 @@ on:
     types: [opened, synchronize]
     paths:
       - "src/**"
+      - "bunfig.toml"
+      - "bun.lock"
+      - "package.json"
+      - "tsconfig*.json"
       - "test/**"
     branches:
       - main
@@ -21,7 +25,7 @@ jobs:
       - name: Setup Bun
         uses: oven-sh/setup-bun@v2
         with:
-          bun-version: latest
+          bun-version: 1.4.5
 
       # Install deps
       - name: Install dependencies

@@ -1,0 +1,8 @@
+[fmt]
+printWidth = 90
+
+[test]
+root = "./src"
+coverageDir = "artifacts/coverage"
+coverageSkipTestFiles = true
+coveragePathIgnorePatterns = ["**/index.ts", "**/*.types.ts", "**/types.ts"]
