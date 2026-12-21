@@ -45,16 +45,16 @@ Phases 0–2a are done; **Phase 2b (resolvability) is next**. Scope, acceptance 
 
 ## How to work here
 
-- **Bun.** `bun install`, `bun run build|test|lint|typecheck`. `bun run cli -- lint --tsconfig <path>` runs the CLI from source.
+- **Bun.** `bun install`, `bun run build|test|format:check|typecheck`. `bun run cli -- lint --tsconfig <path>` runs the CLI from source.
 - **Runtime baseline: `@illuma/core@>=2.4.0`** (optional peer dep). When you claim the runtime does something, **run it against the installed core** rather than reading `../core/src` — the sibling repo is ahead of what users install, and a diagnostic modelling unreleased behaviour is worse than none. Every fixture that builds a container should agree with the real runtime.
 - **Fixtures pin behaviour.** Every form and defeater gets a tiny project under `test/fixtures/` plus an assertion. That directory is excluded from the build tsconfig — it contains intentionally broken DI.
 - **Keep dependencies minimal.** `ts-morph` is the only heavy dep allowed; otherwise Node built-ins. Match core's zero-bloat ethos.
-- **Style:** Biome (90-col, 2-space, `noExplicitAny` off). `bun run lint:fix` before committing.
+- **Style:** Use `bun run format` before committing. Bun formats the source with a 90-column width and two-space indentation.
 - **Comments record gotchas only** — a measured runtime fact, a trap, a "why not the obvious thing". Never narrate what the code already says.
 
 ## Definition of done
 
 1. A fixture reproduces the input.
 2. Tests assert the exact diagnostics (codes, node paths), for both default and `--strict` runs where they differ.
-3. `bun run lint && bun run typecheck && bun run test && bun run build` all pass.
+3. `bun run format:check && bun run typecheck && bun run test && bun run build` all pass.
 4. If it changes what we can or cannot see, the opaque-boundary output and the relevant doc section are updated.

@@ -2,28 +2,39 @@
 
 > Before writing any code, read **[AGENTS.md](AGENTS.md)** and the design docs under **[docs/](docs/)**. This tool reasons about a DI graph that Illuma builds *by executing code at runtime* — the non-obvious constraints are documented there, not in the source.
 
-## Setup
+## Local checks
 
-Install **[Bun](https://bun.sh/)** at the version in `package.json`'s `packageManager`, then `bun install`.
+Use [Bun](https://bun.sh/) 1.4.5, the version pinned in `package.json`. Run these
+commands from the repository root.
 
-## Workflow
-
-```bash
-bun run lint        # Biome: check for issues
-bun run lint:fix    # Biome: auto-fix
-bun run typecheck   # tsc --noEmit
-bun run test        # Vitest
-bun run build       # tsup -> dist/ (library + `illuma` binary)
-bun run cli -- lint --tsconfig <path>   # run the CLI from source during development
+```sh
+bun install --frozen-lockfile
+bun run format:check
+bun run typecheck
+bun run test
+bun run build
 ```
 
-## CI/CD Checks
+Run `bun run format` to apply formatting. Both formatting commands use `bun fmt`
+with the settings in `bunfig.toml`. TypeScript checks the source and tests separately
+from formatting. There is no separate linter.
 
-On every Pull Request, GitHub Actions runs:
-- Linting & formatting (`lint`)
-- Type validity (`typecheck`)
-- JSR slow-types check (`jsr publish --dry-run`)
-- Build + unit tests (`test`)
+## Tests
+
+Write tests next to the code in `*.spec.ts` files and import helpers such as
+`describe`, `it`, `expect`, `mock` and `spyOn` from `bun:test`. The test script runs
+`bun test --isolate` so each file gets a fresh global environment. To focus on one
+file, run `bun test ./src/analyze.spec.ts`. Add `--watch` to rerun tests as you edit.
+
+Use `bun run test:watch` for the full suite. To run the analyzer itself, use
+`bun run cli -- lint --tsconfig <path>`. The `lint` subcommand checks an Illuma
+dependency graph.
+
+## CI checks
+
+For source changes targeting `main`, CI checks formatting, types and JSR slow
+types (`bunx jsr publish --dry-run`). It also builds the CLI and runs the Bun
+tests on Linux.
 
 ## What to contribute
 

@@ -1,3 +1,4 @@
+import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import type { AnalysisResult, Diagnostic, EdgeKind } from "./types";
 
@@ -12,10 +13,10 @@ export function tsconfigOf(fixture: string): string {
 
 /**
  * A node id as `analyze()` reports it. Ids are relative to the working
- * directory, so these only match when vitest runs from the package root.
+ * directory, so these only match when bun test runs from the package root.
  */
 export function id(fixture: string, file: string, name: string): string {
-  return `test/fixtures/${fixture}/${file}#${name}`;
+  return `${join("test", "fixtures", fixture, file)}#${name}`;
 }
 
 export function withCode(diagnostics: Diagnostic[], code: string): Diagnostic[] {

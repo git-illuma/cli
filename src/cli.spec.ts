@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, mock, spyOn } from "bun:test";
 import { COMMANDS, run } from "./commands/dispatch";
 import { tsconfigOf } from "./test-helpers";
 
@@ -17,7 +17,7 @@ let stderr: string;
 beforeEach(() => {
   stdout = "";
   stderr = "";
-  vi.spyOn(process.stdout, "write").mockImplementation((chunk, ...args) => {
+  spyOn(process.stdout, "write").mockImplementation((chunk, ...args) => {
     stdout += String(chunk);
     // `write(chunk, cb)` and `write(chunk, encoding, cb)` — the callback is
     // whichever trailing argument is a function, and io.ts awaits it.
@@ -25,13 +25,13 @@ beforeEach(() => {
     if (callback) (callback as (error?: Error | null) => void)(null);
     return true;
   });
-  vi.spyOn(process.stderr, "write").mockImplementation((chunk) => {
+  spyOn(process.stderr, "write").mockImplementation((chunk) => {
     stderr += String(chunk);
     return true;
   });
 });
 
-afterEach(() => vi.restoreAllMocks());
+afterEach(() => mock.restore());
 
 describe("illuma — help", () => {
   it.each(["help", "--help", "-h"])("prints the top-level help for %s", async (flag) => {

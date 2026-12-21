@@ -26,11 +26,9 @@
       ".gitignore",
       "tsconfig.json",
       "tsconfig.spec.json",
-      "biome.json",
       "CHANGELOG.md",
       "CONTRIBUTING.md",
       "AGENTS.md",
-      "vitest.config.ts",
       "tsup.config.ts",
       "**/*.test.ts",
       "**/*.spec.ts"
